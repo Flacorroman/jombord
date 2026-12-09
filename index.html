@@ -330,7 +330,7 @@ const cfg=()=>D.config.find(x=>x.id==='main');
 const who=w=>w==='a1'?(cfg()?.a1||'Adulto 1'):w==='a2'?(cfg()?.a2||'Adulto 2'):'Ambos';
 
 /* ---------- sync ---------- */
-let Q=ls.get(K.q,[]),busy=false;
+let Q=ls.get(K.q,[]),busy=false,syncErr='';
 const online=()=>!S.demo&&(GS()||!!S.url);
 function setSync(s){const d=$('#syncdot');d.className='syncdot '+(online()?s:'')}
 function call(p){return new Promise((res,rej)=>{
@@ -341,7 +341,7 @@ async function flush(){
  try{const ops=Q.slice();const r=await call({op:'batch',ops});if(!r.ok)throw new Error(r.error);
   Q=Q.slice(ops.length);ls.set(K.q,Q);
   if(!Q.length&&r.data){D={...blank(),...r.data};save();if(!$('#modal').innerHTML)render()}
-  setSync('ok')}catch(e){setSync('err')}
+  syncErr='';setSync('ok')}catch(e){syncErr=String(e&&e.message||e);setSync('err')}
  busy=false}
 function put(c,item,quiet){item.upd=Date.now();const a=D[c];const i=a.findIndex(x=>x.id===item.id);if(i<0)a.push(item);else a[i]=item;save();
  if(online()){Q.push({op:'put',c,item});ls.set(K.q,Q);flush()} if(!quiet)render()}
@@ -390,7 +390,7 @@ function render(){
  $('#betline').innerHTML=(mb?.bet||yb?.bet)?`${mb?.bet?`Apuesta de ${MN[now.getMonth()]}: <b>${esc(mb.bet)}</b>`:''}${mb?.bet&&yb?.bet?' · ':''}${yb?.bet?`Año: <b>${esc(yb.bet)}</b>`:''}`:'';
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  $('#view').innerHTML=({hoy:vHoy,calendario:vCal,pendientes:vPend,cocina:vCocina,plata:vPlata,rutinas:vRut}[view]||vHoy)();
- setSync(Q.length?'busy':'ok')}
+ setSync(syncErr?'err':Q.length?'busy':'ok')}
 function isDark(){if(S.theme==='oscuro')return true;if(S.theme==='claro')return false;const h=new Date().getHours();return h>=20||h<7}
 
 function attCard(a,big){
@@ -713,7 +713,7 @@ function settings(){const ph=ls.get(K.ph,[]);
  <label class="fl" for="s-ph">Fotos del portarretrato (quedan solo en este dispositivo · ${ph.length} cargadas)</label><input class="in" type="file" id="s-ph" accept="image/*" multiple style="padding-top:12px">${ph.length?`<button class="btn sm" data-act="clearPh" style="margin-top:8px">Borrar fotos</button>`:''}
  ${!S.demo?`<span class="fl">Nombres</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><input class="in" id="s-a1" value="${esc(cfg()?.a1||'')}" placeholder="Adulto 1"><input class="in" id="s-a2" value="${esc(cfg()?.a2||'')}" placeholder="Adulto 2"></div>`:''}
  ${!S.demo?`<label class="fl" for="s-pin">PIN para ver la plata (4 números, vacío = sin PIN)</label><input class="in" id="s-pin" type="password" inputmode="numeric" maxlength="4" value="${esc(S.pin||'')}" autocomplete="off">`:''}
- <span class="fl">Sincronizar con Google Sheet</span>${GS()?'<p class="hint">Conectado: este tablero corre desde Apps Script y guarda en la planilla.</p>':`<input class="in" id="s-url" value="${esc(S.url)}" placeholder="URL de la app web de Apps Script (…/exec)"><input class="in" id="s-tok" value="${esc(S.token)}" placeholder="Clave (la misma que en Code.gs)" style="margin-top:8px"><p class="hint">Si lo abrís desde la URL de Apps Script no hace falta completar esto.</p>`}
+ <span class="fl">Sincronizar con Google Sheet</span>${GS()?'<p class="hint">Conectado: este tablero corre desde Apps Script y guarda en la planilla.</p>':`<input class="in" id="s-url" value="${esc(S.url)}" placeholder="URL de la app web de Apps Script (…/exec)"><input class="in" id="s-tok" value="${esc(S.token)}" placeholder="Clave (la misma que en Code.gs)" style="margin-top:8px"><p class="hint">Estado: ${!online()?'sin conectar':syncErr?'<b style="color:var(--red)">error: '+esc(syncErr)+'</b>':Q.length?Q.length+' cambios esperando para subir':'<b style="color:var(--ok)">conectado</b>'}</p>`}
  <span class="fl">Respaldo</span><div class="row" style="margin-top:0"><button class="btn sm" data-act="export">Exportar JSON</button><label class="btn sm" style="display:inline-flex;align-items:center">Importar JSON<input type="file" id="s-imp" accept=".json,application/json" hidden></label></div>
  <textarea class="in" id="s-json" hidden readonly style="margin-top:8px"></textarea>
  <div class="mfoot"><span class="sp"></span><button class="btn" data-act="close">Cerrar</button><button class="btn pri" data-act="saveSet">Guardar ajustes</button></div>`);
@@ -722,9 +722,11 @@ function settings(){const ph=ls.get(K.ph,[]);
 function saveSet(){const v=n=>(document.querySelector(`#modal input[name=${n}]:checked`)||{}).value;
  const demo=v('mode')==='demo',chg=demo!==S.demo;S.theme=v('theme');S.idle=+v('idle');
  if(!S.demo&&$('#s-a1')){const a1=$('#s-a1').value.trim(),a2=$('#s-a2').value.trim();if(a1||a2)put('config',{...(cfg()||{}),id:'main',a1,a2},true)}
- if($('#s-url')){S.url=$('#s-url').value.trim();S.token=$('#s-tok').value.trim()}
+ let reconn=false;if($('#s-url')){const u=$('#s-url').value.trim(),tk=$('#s-tok').value.trim();reconn=u&&(u!==S.url||tk!==S.token);S.url=u;S.token=tk}
  if($('#s-pin')){const pn=$('#s-pin').value.trim();if(/^\d{4}$/.test(pn)||pn==='')S.pin=pn;else toast('El PIN tiene que ser de 4 números')}
- S.demo=demo;saveS();if(chg)D=load();close();flush();toast('Ajustes guardados')}
+ S.demo=demo;saveS();if(chg)D=load();
+ if(reconn&&online()){syncErr='';COLLS.forEach(c=>D[c].forEach(item=>Q.push({op:'put',c,item})));ls.set(K.q,Q)}
+ close();flush();toast('Ajustes guardados')}
 function addPhotos(files){const ph=ls.get(K.ph,[]);let n=files.length;if(!n)return;
  [...files].forEach(f=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);ph.push(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(u);if(--n===0){if(!ls.set(K.ph,ph))toast('No entran más fotos en este dispositivo');else toast('Fotos agregadas');settings()}};img.src=u})}
 function exportJSON(){const j=JSON.stringify(D,null,1),ta=$('#s-json');ta.hidden=false;ta.value=j;

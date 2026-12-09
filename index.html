@@ -13,7 +13,7 @@
    PICTURE: la tarjeta roja de Atención + la agenda de hoy con horas grandes colgando.
    COLOUR and TYPE: fondo blanco hueso, tinta casi negra, rojo solo para lo importante; un color por área. Outfit + Atkinson Hyperlegible.
    LAYOUT: tablet apaisada en dos columnas; celular apilado; navegación abajo con botones grandes. */
-body{--bg:#f3f2ee;--card:#fff;--ink:#17191d;--mut:#5d636c;--line:#e1dfd8;--soft:#ecebe6;--red:#d93a3f;--redbg:#fdecec;--ok:#1f8a5b;--okbg:#e7f5ee;--acc:#17191d;--onacc:#fff}
+body{--bg:#f3f2ee;--card:#fff;--ink:#17191d;--mut:#5d636c;--line:#e1dfd8;--soft:#ecebe6;--red:#c4282e;--redbg:#fdecec;--ok:#1f8a5b;--okbg:#e7f5ee;--acc:#17191d;--onacc:#fff}
 body.dark{--bg:#121418;--card:#1b1e24;--ink:#eef0f3;--mut:#a0a7b1;--line:#2c3038;--soft:#23272e;--red:#ff5b60;--redbg:#3a1d20;--ok:#43c38a;--okbg:#17302a;--acc:#eef0f3;--onacc:#121418}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -121,14 +121,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 </style>
 <nav class="nav" id="nav">
   <button data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoy</button>
-  <button data-v="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</button>
-  <button data-v="pendientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 2 2 4-4M4 17l2 2 4-4M13 8h8M13 18h8"/></svg>Pendientes</button>
+  <button data-v="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lg">Calendario</span><span class="sh">Agenda</span></button>
+  <button data-v="pendientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 2 2 4-4M4 17l2 2 4-4M13 8h8M13 18h8"/></svg>Tareas</button>
   <button data-v="cocina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M2 11h20M9 7V4M15 7V4M12 7V3"/></svg>Cocina</button>
   <button data-v="plata"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8v3H8zM7 6h10l1 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9z"/><path d="M6 13h12"/></svg>Plata</button>
   <button data-v="rutinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Rutinas</button>
 
 </nav>
-<button class="fab" data-act="add"><span>+</span>Agregar</button>
+<button class="fab" data-act="add" aria-label="Agregar"><span>+</span><b>Agregar</b></button>
 
 <style>
 .seg{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
@@ -249,6 +249,7 @@ textarea.in{padding:12px 14px;min-height:120px}
 .mt .lh{font-size:14px;color:var(--mut)}.mt .in{min-height:48px;font-size:16px}
 .mday{font-weight:700;font-size:15px}.mday.today{color:var(--red)}
 @media(max-width:480px){.mt{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:5px}.mt .in{padding:0 8px;font-size:15px}.mday{font-size:13px}}
+.gcnote{background:var(--soft);border-radius:12px;padding:10px 12px;color:var(--mut);font-size:15px;margin:0 0 6px}
 .strat{border:2px solid var(--ok);background:var(--okbg);border-radius:16px;padding:12px 14px;margin-bottom:8px}
 .pans{display:flex;flex-wrap:wrap;gap:8px}
 .pc{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
@@ -271,6 +272,22 @@ textarea.in{padding:12px 14px;min-height:120px}
 .pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:14px auto}
 .pinpad button{min-height:64px;font:600 26px Outfit,sans-serif;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
 .frame .fq{display:block;margin-top:8px;font-size:17px;opacity:.88;max-width:640px;font-style:normal}
+</style>
+<style>
+.nav .sh{display:none}
+.chip{min-height:40px}
+@media(max-width:600px){
+ .demo{font-size:14px;padding:8px 14px;gap:8px;flex-wrap:nowrap}.demo span{flex:1}.demo button{min-height:40px;padding:6px 12px;white-space:nowrap}
+ .top{flex-wrap:nowrap;gap:10px;padding:10px 14px 6px}.clock{font-size:40px;flex:none}.yr{display:none}.dateb b{font-size:17px}.dateb span{font-size:13px;white-space:nowrap}
+ .wx{display:none}.top .ib{width:46px;height:46px;flex:none}.top .ib:first-of-type{margin-left:auto}
+ .bet{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .nav{gap:0;padding-inline:4px}.nav button{font-size:12px;min-width:0;padding:0 2px;white-space:nowrap}.nav .lg{display:none}.nav .sh{display:inline}
+ .fab{width:60px;height:60px;min-height:0;padding:0;border-radius:50%;justify-content:center}.fab b{display:none}.fab span{font-size:34px}
+ .calhead{flex-wrap:nowrap;gap:8px}.calhead h2{font-size:20px;flex:1 1 auto}.arr{width:44px;height:44px;flex:none}.calhead .btn{flex:none}
+ .mt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mt>span:first-child,.mt .lh{display:none}.mday{grid-column:1/-1;margin-top:8px;font-size:15px}
+ .areas{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.ac{scroll-snap-align:start}
+ .att{padding:16px}.att h3{font-size:28px}
+}
 </style>
 <div id="modal"></div>
 
@@ -405,7 +422,7 @@ function attCard(a,big){
  return`<div class="mi"><div class="t"><b>${esc(a.title)}</b><span>${esc(a.ctx)}</span>${warn}</div><div class="row" style="margin:0">${act}</div>${extra}</div>`}
 
 function evRow(e,d,showDay){const a=AR(e.a),pp=pendPrep(e,d).length;
- return`<button class="ev" data-act="editEv" data-id="${e.id}"><div class="hh ${e.h?'':'all'}">${e.h?esc(e.h):'Todo el día'}</div><div class="tt" style="--c:${a.c}"><b>${esc(e.t)}${e.imp?'<span class="pill imp">Importante</span>':''}</b><span>${showDay?cap(when(dd(d,today())))+' · ':''}${a.n} · ${esc(who(e.w))}${pp?` · ${pp} preparativo${pp>1?'s':''} pendiente${pp>1?'s':''}`:''}</span></div></button>`}
+ return`<button class="ev" data-act="editEv" data-id="${e.id}"><div class="hh ${e.h?'':'all'}">${e.h?esc(e.h):'Todo el día'}</div><div class="tt" style="--c:${a.c}"><b>${esc(e.t)}${e.imp?'<span class="pill imp">Importante</span>':''}</b><span>${showDay?cap(when(dd(d,today())))+' · ':''}${a.n} · ${esc(who(e.w))}${e.src==='gcal'?' · Google':''}${pp?` · ${pp} preparativo${pp>1?'s':''} pendiente${pp>1?'s':''}`:''}</span></div></button>`}
 
 function vHoy(){
  const t=today(),A=attention(),{act,next}=routineNow();
@@ -424,13 +441,13 @@ function vHoy(){
   <div class="card ag">${evT.length?evT.map(o=>evRow(o.e,o.d)).join(''):'<div class="empty">Sin eventos hoy.</div>'}</div>
   ${evM.length?`<div class="sec"><h2>Mañana</h2></div><div class="card ag">${evM.map(o=>evRow(o.e,o.d)).join('')}</div>`:''}
  </div><div>
-  ${quoteCard()}
   ${rut?`<div class="sec"><h2>Rutina</h2><small><a href="#rutinas" style="color:inherit">ver todas</a></small></div>${rut}`:''}
   ${cocinaHoy()}
   <div class="sec"><h2>Tareas para hoy</h2><small>${tasks.length} pendiente${tasks.length===1?'':'s'}</small></div>
   <div class="tl">${tasks.length?tasks.map(taskRow).join(''):'<div class="empty">Nada pendiente para hoy.</div>'}</div>
   <div class="sec"><h2>No olvidar</h2><button class="btn sm" data-act="add" data-k="reminders">+ Agregar</button></div>
   ${rems.length?rems.map(r=>`<div class="rem ${r.imp?'imp':''}"><span class="tx"><b>${esc(r.t)}</b>${r.until?`<br><small class="hint">Hasta ${fmtShort(r.until)}</small>`:''}</span><button class="btn sm" data-act="remDone" data-id="${r.id}">Listo</button></div>`).join(''):'<div class="empty">Nada anotado.</div>'}
+  ${quoteCard()}
  </div></div>`}
 function restTo(h){const n=new Date(),m=n.getHours()*60+n.getMinutes();let r=mins(h)-m;if(r<0)r+=1440;return`En ${r>=60?Math.floor(r/60)+' h ':''}${r%60} min`}
 const fmtShort=s=>{const d=P(s);return`${DS[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()].slice(0,3)}`};
@@ -494,10 +511,10 @@ function vPend(){
  const st=weekStats(),refl=D.reflections.find(r=>r.id===st.k0)||{},dow=new Date().getDay();
  const areaCards=AREAS.map(a=>{const p=D.tasks.filter(x=>x.a===a.k&&!x.done).length,dw=D.tasks.filter(x=>x.a===a.k&&x.due&&x.due>=k0&&x.due<=end),pr=dw.length?dw.filter(x=>x.done).length/dw.length:0,ne=evRange(t,ymd(addD(new Date(),60))).find(o=>o.e.a===a.k);
   return`<button class="ac" style="--c:${a.c}" data-act="fArea" data-a="${a.k}"><h3>${a.n}</h3><p>${p} pendiente${p===1?'':'s'}</p><p>${ne?`Próximo: ${esc(ne.e.t)} (${fmtShort(ne.d)})`:'Sin eventos próximos'}</p><div class="prog" title="Tareas de esta semana hechas"><i style="width:${pr*100}%"></i></div></button>`}).join('');
- return`<div class="sec" style="margin-top:6px"><h2>Áreas</h2><small>tocá una para filtrar</small></div><div class="areas">${areaCards}</div>
- <div class="sec"><h2>Tareas</h2><button class="btn sm" data-act="add" data-k="tasks">+ Tarea</button></div>
+ return`<div class="sec" style="margin-top:6px"><h2>Tareas</h2><button class="btn sm" data-act="add" data-k="tasks">+ Tarea</button></div>
  <div class="filters"><button class="fchip ${!fArea?'on':''}" data-act="fArea" data-a="">Todas</button>${AREAS.map(a=>`<button class="fchip ${fArea===a.k?'on':''}" data-act="fArea" data-a="${a.k}">${a.n}</button>`).join('')}</div>
  ${grp.map(([n,f,c])=>{const L=T.filter(f);return L.length?`<div class="tg ${c||''}">${n} (${L.length})</div><div class="tl">${L.sort((a,b)=>(b.imp-a.imp)||(a.due||'').localeCompare(b.due||'')).map(taskRow).join('')}</div>`:''}).join('')||'<div class="empty">No hay tareas pendientes en esta área.</div>'}
+ <div class="sec"><h2>Áreas</h2><small>tocá una para filtrar</small></div><div class="areas">${areaCards}</div>
  <div class="sec"><h2>Recurrentes de la semana</h2><button class="btn sm" data-act="add" data-k="recur">+ Recurrente</button></div>
  <div class="tl">${D.recur.length?D.recur.map(r=>{const n=r.n||1,c=(r.log||{})[k0]||0;return`<div class="rc" style="--c:${AR(r.a).c}"><span class="tx">${esc(r.t)}<br><small class="hint">${c}/${n} esta semana · ${esc(who(r.w))}</small></span><div class="boxes">${[...Array(n)].map((_,i)=>`<button class="${i<c?'on':''}" data-act="recTick" data-id="${r.id}" data-i="${i}" aria-label="Marcar vez ${i+1}"></button>`).join('')}</div><button class="x" data-act="editRec" data-id="${r.id}" aria-label="Editar">✎</button></div>`}).join(''):'<div class="empty">Agregá lavado, compras, limpieza, ejercicio, lectura…</div>'}</div>
  <div class="sec"><h2>Resumen de la semana</h2><small>se arma solo</small></div>
@@ -521,7 +538,7 @@ const radios=(name,opts,val)=>`<div class="chips">${opts.map(([v,l,c])=>`<label>
 const areaF=v=>`<span class="fl">Área</span>${radios('a',AREAS.map(a=>[a.k,a.n,a.c]),v||'familia')}`;
 const whoF=v=>`<span class="fl">¿A quién le toca?</span>${radios('w',[['ambos','Ambos'],['a1',who('a1')],['a2',who('a2')]],v||'ambos')}`;
 const impF=v=>`<label class="tog"><input type="checkbox" name="imp" ${v?'checked':''}><span><b>Es importante</b><span>Va a aparecer arriba en rojo y no se puede descartar sin decidir qué hacer.</span></span></label>`;
-const foot=(item,k)=>`<div class="mfoot">${item?`<button class="btn" data-act="delItem" data-k="${k}" data-id="${item.id}">Eliminar</button>`:''}<span class="sp"></span><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="saveForm" data-k="${k}" data-id="${item?.id||''}">Guardar</button></div>`;
+const foot=(item,k)=>`<div class="mfoot">${item&&item.src!=='gcal'?`<button class="btn" data-act="delItem" data-k="${k}" data-id="${item.id}">Eliminar</button>`:''}<span class="sp"></span><button class="btn" data-act="close">Cancelar</button><button class="btn pri" data-act="saveForm" data-k="${k}" data-id="${item?.id||''}">Guardar</button></div>`;
 function chooseKind(day){open(`<h2>¿Qué querés agregar?</h2><div class="kinds">
  <button data-act="form" data-k="events" data-day="${day||''}"><b>Evento</b><span>Algo que pasa en un día: turno, cumple, acto, viaje</span></button>
  <button data-act="form" data-k="tasks" data-day="${day||''}"><b>Tarea</b><span>Algo que alguien tiene que hacer</span></button>
@@ -532,9 +549,10 @@ function form(k,id,day){
  const it=id?D[k].find(x=>x.id===id):null,v=it||{};let h='';
  const title=(ph)=>`<label class="fl" for="f-t">Qué</label><input class="in big" id="f-t" name="t" value="${esc(v.t||'')}" placeholder="${ph}" autofocus>`;
  if(k==='events'){
-  h=`<h2>${it?'Editar evento':'Nuevo evento'}</h2>${title('Ej: Cumple de la abuela')}
+  const gc=v.src==='gcal';
+  h=(gc?`<h2>${esc(v.t)}</h2><p class="gcnote">Viene del calendario de Google: ${fmtShort(v.d)}${v.h?' · '+esc(v.h):''}. El título, el día y la hora se cambian allá; acá podés sumar área, importancia y preparativos.</p><input type="hidden" name="t" value="${esc(v.t)}">`:`<h2>${it?'Editar evento':'Nuevo evento'}</h2>${title('Ej: Cumple de la abuela')}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="fl" for="f-d">Día</label><input class="in" type="date" id="f-d" name="d" value="${esc(v.d||day||today())}"></div><div><label class="fl" for="f-h">Hora (opcional)</label><input class="in" type="time" id="f-h" name="h" value="${esc(v.h||'')}"></div></div>
-  <span class="fl">¿Se repite?</span>${radios('rep',[['no','No'],['semanal','Cada semana'],['mensual','Cada mes'],['anual','Cada año']],v.rep||'no')}
+  <span class="fl">¿Se repite?</span>${radios('rep',[['no','No'],['semanal','Cada semana'],['mensual','Cada mes'],['anual','Cada año']],v.rep||'no')}`)+`
   ${areaF(v.a)}${whoF(v.w)}${impF(v.imp)}
   <span class="fl">¿Hay que preparar algo antes?</span><p class="hint" style="margin:0 0 8px">Regalo, ropa, pagar, avisar, llevar algo. Si queda pendiente, el tablero avisa unos días antes.</p>
   <div class="preps" id="preps">${(v.prep||[]).map(p=>prepIn(p)).join('')}</div>
@@ -562,6 +580,7 @@ function saveForm(k,id){
  if(!t){const i=$('#f-t');i.style.borderColor='var(--red)';i.placeholder='Escribí qué es';i.focus();return}
  const old=id?D[k].find(x=>x.id===id):null,it={...(old||{}),id:id||uid(),t};
  if(k==='events')Object.assign(it,{d:g('d')||today(),h:g('h'),rep:g('rep'),a:g('a'),w:g('w'),imp:!!fd.get('imp'),note:g('note'),prep:fd.getAll('prep').map(s=>s.toString().trim()).filter(Boolean),pdone:it.pdone||{},ack:it.ack||{}});
+ if(k==='events'&&old&&old.src==='gcal')Object.assign(it,{t:old.t,d:old.d,h:old.h,rep:'no',src:'gcal'});
  if(k==='tasks'){Object.assign(it,{due:g('due'),a:g('a'),w:g('w'),imp:!!fd.get('imp'),done:it.done||false,post:it.post||0,why:it.why||[]})}
  if(k==='reminders')Object.assign(it,{until:g('until'),imp:!!fd.get('imp')});
  if(k==='recur')Object.assign(it,{n:+g('n')||1,a:g('a'),w:g('w'),log:it.log||{}});
@@ -583,39 +602,374 @@ function postpone(id){const x=D.tasks.find(t=>t.id===id);const t=new Date();
  $('#pp').addEventListener('change',()=>{const fd=new FormData($('#pp')),w=fd.get('why');$('#ppok').disabled=!(w&&(w==='Ya no hace falta'||fd.get('nd')||fd.get('od')));$('#ppok').textContent=w==='Ya no hace falta'?'Borrar la tarea':'Posponer'})}
 
 /* ---------- frase del día ---------- */
-const QB=[
- {t:'No pierdas más tiempo discutiendo cómo tiene que ser una buena persona. Sé una.',a:'Marco Aurelio, Meditaciones 10.16'},
- {t:'Lo que traba la acción hace avanzar la acción. Lo que se interpone en el camino se vuelve el camino.',a:'Marco Aurelio, Meditaciones 5.20'},
- {t:'Al empezar el día, decite: hoy me voy a cruzar con gente entrometida, desagradecida y soberbia. Ninguno de ellos puede dañarme.',a:'Marco Aurelio, Meditaciones 2.1'},
- {t:'El alma se tiñe del color de sus pensamientos.',a:'Marco Aurelio, Meditaciones 5.16'},
- {t:'Si algo de afuera te angustia, no es eso lo que te molesta sino tu juicio sobre eso. Y ese juicio lo podés borrar ahora.',a:'Marco Aurelio, Meditaciones 8.47'},
- {t:'Hacé cada cosa como si fuera la última de tu vida.',a:'Marco Aurelio, Meditaciones 2.5'},
- {t:'La mejor forma de defenderte es no parecerte al que te hizo daño.',a:'Marco Aurelio, Meditaciones 6.6'},
- {t:'Se necesita muy poco para tener una vida feliz.',a:'Marco Aurelio, Meditaciones 7.67'},
- {t:'Perder no es otra cosa que cambiar.',a:'Marco Aurelio, Meditaciones 9.35'},
- {t:'Lo que no le sirve a la colmena tampoco le sirve a la abeja.',a:'Marco Aurelio, Meditaciones 6.54'},
- {t:'Si no está bien, no lo hagas. Si no es verdad, no lo digas.',a:'Marco Aurelio, Meditaciones 12.17'},
- {t:'Mirá hacia adentro: ahí está la fuente del bien, y siempre puede brotar si seguís cavando.',a:'Marco Aurelio, Meditaciones 7.59'},
- {t:'Recibí sin soberbia; soltá sin apego.',a:'Marco Aurelio, Meditaciones 8.33'},
- {t:'Nadie pierde otra vida que la que está viviendo, ni vive otra que la que pierde.',a:'Marco Aurelio, Meditaciones 2.14'},
- {t:'No es que tengamos poco tiempo: es que perdemos mucho.',a:'Séneca, Sobre la brevedad de la vida 1'},
- {t:'Sufrimos más en la imaginación que en la realidad.',a:'Séneca, Cartas a Lucilio 13'},
- {t:'Mientras postergamos, la vida se nos pasa.',a:'Séneca, Cartas a Lucilio 1'},
- {t:'Agarrate de cada hora. Vas a depender menos del mañana si te apropiás del hoy.',a:'Séneca, Cartas a Lucilio 1'},
- {t:'Ningún viento es favorable para quien no sabe a qué puerto va.',a:'Séneca, Cartas a Lucilio 71'},
- {t:'No es pobre el que tiene poco, sino el que desea más.',a:'Séneca, Cartas a Lucilio 2'},
- {t:'Mientras enseñamos, aprendemos.',a:'Séneca, Cartas a Lucilio 7'},
- {t:'No es que no nos animemos porque las cosas son difíciles; son difíciles porque no nos animamos.',a:'Séneca, Cartas a Lucilio 104'},
- {t:'Empezá ya a vivir, y contá cada día como una vida entera.',a:'Séneca, Cartas a Lucilio 101'},
- {t:'De las cosas, unas dependen de nosotros y otras no.',a:'Epicteto, Enquiridión 1'},
- {t:'No nos perturban las cosas, sino las opiniones que tenemos sobre ellas.',a:'Epicteto, Enquiridión 5'},
- {t:'No pidas que las cosas pasen como querés. Queré que pasen como pasan, y te va a ir bien.',a:'Epicteto, Enquiridión 8'},
- {t:'Nunca digas de nada "lo perdí", sino "lo devolví".',a:'Epicteto, Enquiridión 11'},
- {t:'Primero decite qué querés ser; después hacé lo que tengas que hacer.',a:'Epicteto, Disertaciones 3.23'},
- {t:'¿Cuánto tiempo más vas a esperar para exigirte lo mejor?',a:'Epicteto, Enquiridión 51'},
- {t:'Si querés progresar, aceptá parecer tonto en las cosas de afuera.',a:'Epicteto, Enquiridión 13'}];
+const QB=[{"t": "Cada cosa que hacés, hacela pensando en el bien común.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Recuperá el tiempo que hasta ahora te robaban o se te escapaba.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cumplí tu deber sin que te importe tener frío o calor, sueño o descanso, críticas o elogios.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Donde se puede vivir, se puede vivir bien.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La naturaleza pide poco; la opinión, muchísimo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cuando algo te moleste, no culpes a otro sino a tu opinión. Culpar a otros es de quien no aprendió; culparse, de quien empieza; no culpar a nadie, de quien ya aprendió.", "a": "Epicteto, Enquiridión"},
+{"t": "Aprender sin practicar no sirve de nada.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "Cuando estés muy enojado, pensá que la vida dura un instante y pronto todos vamos a estar bajo tierra.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Comé para calmar el hambre, bebé para calmar la sed, vestite para no tener frío.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Antes de hacer algo, mirá lo que viene antes y lo que viene después; recién ahí, hacelo.", "a": "Epicteto, Enquiridión"},
+{"t": "Si alguien es infeliz, que recuerde que es por su propia culpa.", "a": "Epicteto, Disertaciones"},
+{"t": "Hiciste el bien y otro lo recibió. ¿Para qué buscás algo más, como los tontos: que se note o que te lo devuelvan?", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Lo que traba la acción hace avanzar la acción. Lo que se interpone en el camino se vuelve el camino.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Aprendí a leer con atención y a no conformarme con entender por arriba.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Ser útil a muchos, si se puede; si no, a pocos; si no, a los cercanos; si no, a uno mismo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Mejor tropezar con los pies que con la lengua.", "a": "Zenón de Citio, según Diógenes Laercio"},
+{"t": "Todo es opinión, y la opinión depende de vos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El que no sabe qué es el mundo no sabe dónde está. El que no sabe para qué nació no sabe quién es.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Mientras postergamos, la vida se nos pasa.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Si algo de afuera te angustia, no es eso lo que te molesta sino tu juicio sobre eso. Y ese juicio lo podés borrar ahora.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Elegí a alguien a quien respetes y viví como si te estuviera mirando.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Hay que salir a caminar al aire libre: el cielo abierto renueva el ánimo.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "Leé pocos libros y leelos bien; demasiados distraen.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "La mayor parte de lo que decimos y hacemos no hace falta. Si lo sacás, vas a tener más tiempo y más calma.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Si sos un buen carpintero, se nota en la madera; si sos un buen filósofo, se nota en cómo vivís.", "a": "Epicteto, Disertaciones"},
+{"t": "Andá a lo seguro: buscá la alegría verdadera, que nace de adentro.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Se necesita muy poco para tener una vida feliz: todo está dentro tuyo, en tu manera de pensar.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El universo es cambio; la vida, opinión.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Hablá con tu amigo con la misma confianza que con vos mismo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Lo que está por venir es incierto: viví ahora.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "No estés tan seguro de que alguien actuó mal: muchas veces hay razones que no conocemos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Busquemos algo que no sea solo lindo de ver, sino sólido y duradero por dentro.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "¿Qué es la fama sino el ruido de lenguas que también se callarán?", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Recibí sin soberbia; soltá sin apego.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Si alguien me muestra que pienso o actúo mal, voy a cambiar con gusto: busco la verdad, y la verdad nunca dañó a nadie.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Mirá las cosas desde arriba: multitudes, fiestas, trabajos, nacimientos, despedidas. Todo pasa.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nada te impide ser amable, sencillo y paciente. Hay cosas que podés mostrar ya mismo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Tené cada día ante los ojos la muerte y todo lo que parece terrible: nunca vas a pensar nada mezquino ni desear nada en exceso.", "a": "Epicteto, Enquiridión"},
+{"t": "Un poco cada día: así se llega lejos.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Las dificultades muestran quiénes somos.", "a": "Epicteto, Disertaciones"},
+{"t": "Nunca consideres útil algo que te obligue a faltar a tu palabra o a perder el respeto por vos mismo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No es pobre el que tiene poco, sino el que desea más.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Lo que la razón no curó, a veces lo cura el tiempo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Está bien comer, pero no es necesario comer en exceso.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Como las hojas, que unas las tira el viento y otras brotan en primavera, así pasan las generaciones.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Si te ponés a desear lo que no depende de vos, vas a ser desdichado.", "a": "Epicteto, Enquiridión"},
+{"t": "Comé lo necesario y con sencillez: la mesa diaria también educa.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "Podés encadenarme la pierna, pero ni Zeus puede vencer mi voluntad.", "a": "Epicteto, Disertaciones"},
+{"t": "La mente necesita descanso: después de descansar se levanta mejor y más aguda.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "Pensá que ya viviste tu vida; lo que te quede, vivilo bien, como un regalo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El ocio sin estudio es una muerte en vida.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cuando estés enojado, mirate en un espejo.", "a": "Séneca, Sobre la ira"},
+{"t": "Nada es tan agradable para el alma como una amistad fiel.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "Nadie puede herirte si vos no querés.", "a": "Epicteto, Enquiridión"},
+{"t": "Lo que no le sirve a la colmena tampoco le sirve a la abeja.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Disfrutá de lo que tenés como si fuera prestado.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Perder no es otra cosa que cambiar.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Poné atención en lo que tenés delante: una idea, una acción, una palabra.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "De mi maestro aprendí a soportar el trabajo, a necesitar poco y a hacer las cosas con mis propias manos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nadie se cansa de recibir un beneficio. No te canses de darlo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No te creas todo lo que te cuentan: muchos mienten para engañar y muchos porque fueron engañados.", "a": "Séneca, Sobre la ira"},
+{"t": "Lo propio de las personas es la buena voluntad hacia sus semejantes.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Reconocé el enojo cuando está empezando: ahí es fácil frenarlo.", "a": "Séneca, Sobre la ira"},
+{"t": "Recordá que cambiar de opinión y aceptar que te corrijan también es ser libre.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Le temés a todo como mortal y deseás todo como si fueras inmortal.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "El error del otro dejalo donde está.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La mejor cura para el enojo es la demora.", "a": "Séneca, Sobre la ira"},
+{"t": "Si querés progresar, aceptá parecer tonto en las cosas de afuera.", "a": "Epicteto, Enquiridión"},
+{"t": "Todos quieren vivir felices, pero casi nadie sabe bien qué es lo que hace feliz una vida.", "a": "Séneca, Sobre la vida feliz"},
+{"t": "Amá a las personas con las que te tocó vivir, y hacelo de verdad.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Cada cosa tiene dos asas: una para agarrarla y otra que no sirve. Si tu hermano te ofende, no la tomes por el asa de la ofensa, sino por la de que es tu hermano.", "a": "Epicteto, Enquiridión"},
+{"t": "El presente es igual para todos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Para curar el alma se necesita, como para el cuerpo, un tratamiento constante.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "Somos avaros con nuestros bienes y derrochadores con el tiempo, lo único en que la avaricia sería virtud.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Sufrimos más en la imaginación que en la realidad.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Si querés estar tranquilo, hacé pocas cosas. Mejor dicho: hacé las necesarias.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Vivimos mejor si nos acostumbramos al frío, al calor, al trabajo y a la comida simple.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "El maestro de escuela no se enoja con el alumno que se equivoca; le muestra cómo hacerlo.", "a": "Epicteto, Disertaciones"},
+{"t": "No nos perturban las cosas, sino las opiniones que tenemos sobre ellas.", "a": "Epicteto, Enquiridión"},
+{"t": "Una mente libre de pasiones es una fortaleza: no hay refugio más seguro.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Es mejor saber poco y bien que mucho y mal.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "No digas \"qué desgracia que me pasó esto\", sino \"qué suerte que, aunque me pasó, sigo entero\".", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Reíte, pero no de todo ni sin medida.", "a": "Epicteto, Enquiridión"},
+{"t": "Cada uno vive solo el presente, este instante; lo demás ya se vivió o es incierto.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Las mujeres también deben estudiar filosofía, porque tienen la misma razón y la misma capacidad para la virtud.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "La mayor parte de la vida se pierde haciendo mal, una gran parte sin hacer nada, y toda haciendo otra cosa.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "No pidas que las cosas pasen como querés. Queré que pasen como pasan, y te va a ir bien.", "a": "Epicteto, Enquiridión"},
+{"t": "Si no está bien, no lo hagas. Si no es verdad, no lo digas.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No hay que estar siempre en tensión: a veces hay que aflojar.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "Revisá cada noche tu día: qué hiciste bien, qué dejaste pasar, en qué podés mejorar.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Si hacés lo que tenés delante con razón, empeño y calma, sin buscar otra cosa, vas a vivir feliz.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No te dejes arrastrar por el remolino: ante cada impulso, buscá lo justo; ante cada impresión, lo claro.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Acostumbrate a no depender de lo que tenés.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "La libertad no se consigue satisfaciendo deseos, sino eliminándolos.", "a": "Epicteto, Disertaciones"},
+{"t": "La riqueza no consiste en tener mucho, sino en necesitar poco.", "a": "Epicteto, Fragmentos"},
+{"t": "La virtud no es solo saber lo que está bien, sino practicarlo.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "Guiame, destino, adonde tenga que ir: te voy a seguir sin dudar. Y si no quisiera, igual tendría que seguirte.", "a": "Cleantes, Himno a Zeus"},
+{"t": "Elegí bien qué leer: es como alimentarse.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Si querés que tus hijos y tu pareja vivan para siempre, sos un tonto: querés que dependa de vos lo que no depende.", "a": "Epicteto, Enquiridión"},
+{"t": "La filosofía no está en las palabras sino en los hechos.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Sos un actor en una obra que eligió otro. Tu trabajo es representar bien el papel que te tocó.", "a": "Epicteto, Enquiridión"},
+{"t": "Lo que el destino no dio, no lo puede quitar.", "a": "Séneca, Consolación a Helvia"},
+{"t": "Practicá la pobreza unos días al mes: comé poco, vestite sencillo, y preguntate si eso era lo que temías.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Una enfermedad es un obstáculo para el cuerpo, no para la voluntad, salvo que la voluntad lo quiera.", "a": "Epicteto, Enquiridión"},
+{"t": "Mirá el pasado: imperios que nacieron y cayeron. Así también podés prever el futuro.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Ninguna cosa grande nace de repente: ni siquiera el racimo de uvas o el higo. Si querés un higo, te digo: dale tiempo. Primero tiene que florecer, después dar fruto, después madurar.", "a": "Epicteto, Disertaciones"},
+{"t": "El mayor obstáculo para vivir es la espera, que depende del mañana y pierde el hoy.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Elegí cada día algo que te ayude a enfrentar la pobreza, la muerte y las demás desgracias, y digerilo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Lo que es bello es bello en sí mismo: el elogio no lo hace ni mejor ni peor.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Lo que se hace por la comunidad está bien hecho. Recordalo siempre y no te canses de hacerlo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El matrimonio es una vida en común en la que cada uno cuida del otro.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "Agarrate de cada hora: vas a depender menos del mañana si te hacés dueño del hoy.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "La verdad se descubre con el tiempo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Para no enojarte con los demás, recordá que actúan según lo que creen que está bien.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No te apures a ser desdichado antes de tiempo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Educarse es aprender a distinguir qué está en nuestras manos.", "a": "Epicteto, Disertaciones"},
+{"t": "El mejor modo de vengarse es no volverse como el otro.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Cada hora, hacé lo que tenés entre manos con dignidad, afecto y justicia, y sacate de encima todo lo demás.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Antes de cada actividad, pensá cómo suele ser. Si vas a la pileta, imaginá el ruido, los empujones, el agua salpicada.", "a": "Epicteto, Enquiridión"},
+{"t": "Hay que elegir a las personas antes de confiar en ellas, no después.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Comportate en la vida como en un banquete: si algo llega a tu lugar, servite con medida; si pasa de largo, no lo retengas.", "a": "Epicteto, Enquiridión"},
+{"t": "Empezá ya a vivir, y contá cada día como una vida entera.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "La vida de cada uno es corta, y corto es el rincón de la tierra donde la vive.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Pensá seguido en lo rápido que pasa y se va todo lo que existe.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La vida humana es breve: ayer una gota, mañana ceniza.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Todo es ajeno; solo el tiempo es nuestro.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Acostumbrate a pensar solo cosas que, si alguien te preguntara \"¿en qué pensás?\", podrías decir con franqueza.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Pesá tus miedos: quizás los males que esperás nunca lleguen.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Nadie es libre si es esclavo de su cuerpo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Hay que enfrentar las circunstancias como el luchador entrena con un compañero fuerte: para salir mejor.", "a": "Epicteto, Disertaciones"},
+{"t": "Practicá incluso lo que te sale mal: la mano izquierda, torpe en todo, sostiene las riendas mejor que la derecha porque se acostumbró.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nada engrandece tanto la mente como examinar con método y verdad cada cosa que se presenta en la vida.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Aprendí a tener dominio de mí mismo y buen ánimo en la enfermedad y en los problemas.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El primer paso es darse cuenta de la propia debilidad en lo importante.", "a": "Epicteto, Disertaciones"},
+{"t": "La verdadera alegría es una cosa seria.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Un amigo es otro yo.", "a": "Zenón de Citio, según Diógenes Laercio"},
+{"t": "Callate casi siempre, o decí solo lo necesario y con pocas palabras.", "a": "Epicteto, Enquiridión"},
+{"t": "Nada necesita más el ser humano que el tiempo.", "a": "Zenón de Citio, según Diógenes Laercio"},
+{"t": "Hacé cada cosa como si fuera la última de tu vida.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Si alguien te hace enojar, sabé que tu propio juicio te hizo enojar.", "a": "Epicteto, Enquiridión"},
+{"t": "Si querés dejar de enojarte, no le hagas caso al primer impulso: esperá.", "a": "Séneca, Sobre la ira"},
+{"t": "Es imposible aprender lo que uno cree que ya sabe.", "a": "Epicteto, Disertaciones"},
+{"t": "Tené amigos que te hagan mejor y recibí a los que vos puedas hacer mejores.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "¿No te da vergüenza guardarte para vos solo los restos de tu vida?", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Querer lo que pasa es la única manera de que nunca pase algo que no querés.", "a": "Epicteto, Disertaciones"},
+{"t": "Acordate de cuántas veces ya lo postergaste.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Dentro de poco te vas a haber olvidado de todo, y todos se van a haber olvidado de vos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Mirá qué pocas cosas hacen falta para vivir sereno.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El que se siente ofendido por todo se pasa la vida sufriendo.", "a": "Séneca, Sobre la firmeza del sabio"},
+{"t": "Dependen de nosotros la opinión, el impulso, el deseo y el rechazo: en una palabra, todo lo que es obra nuestra.", "a": "Epicteto, Enquiridión"},
+{"t": "Nunca digas de nada \"lo perdí\", sino \"lo devolví\".", "a": "Epicteto, Enquiridión"},
+{"t": "Elegí amigos que no tengan muchos vicios, porque los vicios se contagian.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "No sos tu cuerpo ni tu ropa ni tu fama: sos lo que elegís.", "a": "Epicteto, Enquiridión"},
+{"t": "Si alguien te hace daño, preguntate si no hiciste vos lo mismo alguna vez.", "a": "Séneca, Sobre la ira"},
+{"t": "¿Cuánto tiempo más vas a esperar para exigirte lo mejor?", "a": "Epicteto, Enquiridión"},
+{"t": "Cada día, al despertar, preguntate: ¿qué me falta para estar libre de pasiones? ¿qué para estar tranquilo?", "a": "Epicteto, Disertaciones"},
+{"t": "Si querés no ser irascible, no alimentes el hábito: contá los días en que no te enojaste.", "a": "Epicteto, Disertaciones"},
+{"t": "Sé como el fuego, que todo lo que le tiran lo convierte en llama y luz.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nos hacen más daño el enojo y la tristeza que las cosas que los provocan.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El que se queja de todo no entendió todavía qué depende de él.", "a": "Epicteto, Disertaciones"},
+{"t": "La felicidad es un buen fluir de la vida.", "a": "Zenón de Citio, según Diógenes Laercio"},
+{"t": "Las cosas difíciles fortalecen el ánimo, como el trabajo fortalece el cuerpo.", "a": "Séneca, Sobre la providencia"},
+{"t": "Somos más felices cuando nos acostumbramos a menos.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "¿Naciste para estar bajo las frazadas, calentito? Es más agradable, sí. ¿Pero naciste para sentirte bien o para actuar?", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La mejor forma de defenderte es no parecerte al que te hizo daño.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La filosofía no es un entretenimiento: forma el alma, ordena la vida y guía lo que hacemos.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Si no siempre lográs actuar según tus principios, no te desanimes: volvé a intentarlo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Señal de que alguien progresa: no culpa a nadie, no se queja de nadie y no se cree más que nadie.", "a": "Epicteto, Enquiridión"},
+{"t": "No digas que sos filósofo ni hables mucho de principios: actuá según ellos.", "a": "Epicteto, Enquiridión"},
+{"t": "Huí de la multitud, huí de los pocos, huí incluso de uno solo, si te hacen peor.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El enojo hace más daño a quien lo siente que a quien lo recibe.", "a": "Séneca, Sobre la ira"},
+{"t": "Al empezar el día, decite: hoy me voy a cruzar con gente entrometida, desagradecida y soberbia. Ninguno de ellos puede dañarme.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Aprender a vivir lleva toda la vida.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Ningún viento es favorable para quien no sabe a qué puerto va.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Feliz es el que no tiene miedo ni deseos desmedidos.", "a": "Séneca, Sobre la vida feliz"},
+{"t": "Pensá en lo enorme que es el todo y en lo chiquito de tu parte; en lo largo del tiempo y en el instante que te tocó.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Es ridículo no huir de tu propia maldad, que es posible, y querer huir de la de los demás, que es imposible.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No solo me estoy corrigiendo: me estoy transformando.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "No te imagines todos los males juntos. Ante cada cosa preguntate: ¿qué tiene de insoportable esto?", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Acostumbrate a escuchar de verdad lo que dice el otro; en lo posible, entrá en su mente.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Cuando te cueste levantarte, pensá: me levanto para hacer el trabajo de un ser humano.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Todo lo que es necesario se consigue con poco esfuerzo; lo superfluo cuesta sudor.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El enojo, si no se frena, se vuelve locura.", "a": "Séneca, Sobre la ira"},
+{"t": "Hacé la cuenta: cuánto tiempo se llevaron los acreedores, los caprichos, las peleas, y cuánto quedó para vos.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Lo que te pasa con cada cosa depende de cómo la uses.", "a": "Epicteto, Disertaciones"},
+{"t": "El fin de la vida es vivir de acuerdo con la naturaleza.", "a": "Zenón de Citio, según Diógenes Laercio"},
+{"t": "Borrá la impresión. Frená el impulso. Apagá el deseo. Quedate con el gobierno de vos mismo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Tenemos dos orejas y una boca para escuchar el doble de lo que hablamos.", "a": "Zenón de Citio, según Diógenes Laercio"},
+{"t": "No hay que buscar la aprobación de muchos, sino merecer la de pocos.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cada dificultad es un ejercicio.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El que sabe esperar no se angustia.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cuando veas a alguien llorar, acompañalo; pero no llores por dentro.", "a": "Epicteto, Enquiridión"},
+{"t": "Si querés algo bueno, buscalo dentro tuyo.", "a": "Epicteto, Enquiridión"},
+{"t": "De las cosas, unas dependen de nosotros y otras no.", "a": "Epicteto, Enquiridión"},
+{"t": "Nadie pierde otra vida que la que está viviendo, ni vive otra que la que pierde.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El que se prepara para lo peor no se derrumba cuando llega.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Recordá que no sos más que un pasajero en un barco: cuando el capitán llame, dejá todo y andá.", "a": "Epicteto, Disertaciones"},
+{"t": "Ningún hombre es libre si no es dueño de sí mismo.", "a": "Epicteto, Disertaciones"},
+{"t": "No le contestes al que te ofende: el silencio también es una respuesta.", "a": "Séneca, Sobre la ira"},
+{"t": "Si alguien te dice que otro habla mal de vos, no te defiendas: respondé que no conocía tus otros defectos, si no los habría mencionado también.", "a": "Epicteto, Enquiridión"},
+{"t": "No es pobre el que tiene poco, sino el que desea mucho.", "a": "Epicteto, Fragmentos"},
+{"t": "No hay que esperar a ser viejo para empezar a vivir bien.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "No te avergüences de pedir ayuda. Tu tarea es cumplir tu parte, como un soldado en la muralla: si estás herido y no podés subir solo, otro te da la mano.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No busques que se hable bien de vos; buscá hacer bien.", "a": "Epicteto, Enquiridión"},
+{"t": "No es la muerte ni el dolor lo terrible, sino el miedo al dolor y a la muerte.", "a": "Epicteto, Disertaciones"},
+{"t": "Volvé a la filosofía no como a un maestro severo, sino como quien va a buscar un remedio.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Cuidá el cuerpo en lo necesario: comida, bebida, ropa, casa. Todo lo que sea para lucirse o para el lujo, dejalo.", "a": "Epicteto, Enquiridión"},
+{"t": "Todo lo que pasa es como lo que pasó y como lo que va a pasar: cambian los actores, no la obra.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Los árboles que crecen donde hay viento tienen raíces más profundas.", "a": "Séneca, Sobre la providencia"},
+{"t": "No pierdas más tiempo discutiendo cómo tiene que ser una buena persona. Sé una.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "De mi abuelo aprendí la bondad y la serenidad del carácter.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Qué absurdo es sorprenderse de lo que pasa en la vida.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Estudiá filosofía para vivir mejor, no para hablar mejor.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "No expliques tu filosofía: encarnala.", "a": "Epicteto, Disertaciones"},
+{"t": "Pensá mucho antes de hacerte amigo de alguien; una vez que lo decidiste, recibilo con el corazón entero.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Uno debe medir su vida no por lo que tiene, sino por lo que hace con lo que tiene.", "a": "Séneca, Sobre la vida feliz"},
+{"t": "El alma se tiñe del color de sus pensamientos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La vida es como una obra de teatro: no importa cuánto dura sino qué tan bien se actúa.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Busquemos lo que es bueno de verdad en lo que depende de nosotros, y no lo busquemos en otra parte.", "a": "Epicteto, Disertaciones"},
+{"t": "Hay más cosas que nos asustan que cosas que nos aplastan.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El primer signo de una mente ordenada es poder quedarse en un lugar y estar consigo misma.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Lo que no daña a la ciudad no daña al ciudadano.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Cuánto tiempo gana quien no se fija en lo que dijo, hizo o pensó el vecino, sino solo en lo que hace él.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Que algo te cueste no quiere decir que sea imposible para una persona. Si otro puede, vos también.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El alma tiene que tener un lugar fijo donde descansar.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Lo que sucede, sucede como corresponde. Si lo mirás con cuidado, lo vas a ver.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Que todo esfuerzo apunte a un fin.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "Preguntate a cada rato: ¿esto es necesario?", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Cuando hagas algo, preguntate: ¿cómo me va a quedar esto? ¿me voy a arrepentir?", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La vida es larga si sabés usarla.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Mostrame quién no es esclavo: uno lo es del deseo, otro de la ambición, todos del miedo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Lo bueno de verdad no depende de dónde vivas.", "a": "Séneca, Consolación a Helvia"},
+{"t": "Volvés de la multitud más ambicioso, más agresivo, más cruel, porque estuviste entre personas.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "No te enredes en tantos asuntos ajenos: ocupate de lo tuyo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Que tu objetivo sea vivir según la naturaleza.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Lo que no podés cambiar, al menos no lo empeores enojándote.", "a": "Séneca, Sobre la ira"},
+{"t": "Lo que hoy te parece un problema mañana puede ser una ventaja.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Al hacer un bien no digas \"hice un favor\". Sé como la vid, que da uvas y no pide nada.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Libre es el que vive como quiere, y nadie puede obligar ni impedir al que solo quiere lo que depende de él.", "a": "Epicteto, Enquiridión"},
+{"t": "Cada uno vale lo que valen las cosas por las que se preocupa.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Pensá cada día en el final de la vida: así vas a vivir sin miedo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Sé como el promontorio contra el que rompen las olas: firme, mientras el agua se calma a su alrededor.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Es más humano reírse de la vida que lamentarse por ella.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "Abracemos la vejez y aprendamos a quererla: si se sabe vivir, está llena de alegrías.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El que teme todo lo que puede pasar no va a hacer nada.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Una parte del bien es querer ser bueno.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Las cosas que más se valoran en la vida son vacías y pequeñas, como perritos que se muerden o chicos que se pelean y enseguida se ríen.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Ser bueno no se posterga: es ahora o se va.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El enojo es una locura breve.", "a": "Séneca, Sobre la ira"},
+{"t": "Los más ocupados son los que menos viven.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "La mayoría de nuestras peleas son por cosas chicas.", "a": "Séneca, Sobre la ira"},
+{"t": "Mirá las cosas como son: este plato es un pescado muerto; este vino, jugo de uva. Así se les quita el brillo engañoso.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Mientras enseñamos, aprendemos.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Ante cada cosa preguntate: ¿qué es esto que tengo delante, cuánto va a durar y qué virtud me pide?", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La gente busca retirarse al campo, a la costa, a la montaña. Pero podés retirarte dentro tuyo cuando quieras.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Lo que hiciste bien queda hecho; no te lo puede quitar nadie.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Te pasa por querer ser bueno mañana en vez de hoy.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Alejandro Magno y su arriero, al morir, quedaron iguales.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nadie te va a devolver los años. Nadie te va a devolver a vos mismo.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "No hay viento favorable si no sabemos adónde vamos; por eso hay que tener un propósito.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Mirá hacia adentro: ahí está la fuente del bien, y siempre puede brotar si seguís cavando.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Es mejor confiar en el propio juicio que en la suerte.", "a": "Epicteto, Fragmentos"},
+{"t": "No es que no nos animemos porque las cosas son difíciles; son difíciles porque no nos animamos.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cuando vayas a encontrarte con alguien importante, pensá qué haría una persona sabia y no te vas a quedar sin saber qué hacer.", "a": "Epicteto, Enquiridión"},
+{"t": "La pobreza aceptada con alegría no es pobreza.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Me tienen que encadenar. ¿Y también tengo que lamentarme? Me tienen que desterrar. ¿Alguien me impide irme sonriendo?", "a": "Epicteto, Disertaciones"},
+{"t": "Vas a dejar de temer cuando dejes de esperar.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Mantenete sencillo, bueno, íntegro, serio, amigo de la justicia, afectuoso y firme en tu deber.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Dedicate a lo que te mejora.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Las ovejas no muestran a los pastores cuánto comieron: digieren el pasto y dan lana y leche. Mostrá tus principios con hechos, no con palabras.", "a": "Epicteto, Enquiridión"},
+{"t": "La perfección del carácter es vivir cada día como si fuera el último: sin agitarse, sin apagarse, sin fingir.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Ocupate de lo que depende de vos: tu juicio, tu intención, tu respuesta.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Quien dice \"mañana\" tiene la vida colgada de lo que no tiene.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Los padres enseñan más con el ejemplo que con las palabras.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "No es que tengamos poco tiempo: es que perdemos mucho.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "No hay que temer la pobreza ni el exilio ni la cárcel, sino el miedo mismo.", "a": "Epicteto, Disertaciones"},
+{"t": "Si hacés algo bien con esfuerzo, el esfuerzo pasa y lo bien hecho queda; si hacés algo mal con placer, el placer pasa y lo mal hecho queda.", "a": "Musonio Rufo, Disertaciones"},
+{"t": "No esperes la sociedad perfecta: conformate con avanzar un poco y no lo tengas en menos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No vivas como si te quedaran diez mil años. Mientras vivas, mientras puedas, sé bueno.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Lo mejor es encontrar placer en uno mismo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Hay que vivir para otro si querés vivir para vos.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El que vive con medida no teme al mañana.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Los buenos padres son exigentes con los hijos porque los quieren fuertes.", "a": "Séneca, Sobre la providencia"},
+{"t": "Tené siempre presentes dos cosas: actuar solo por el bien común, y cambiar de opinión si alguien te muestra que estás equivocado.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "En vez de pedir no perder a un hijo, pedí no vivir con miedo de perderlo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nada es más débil que el enojo: hace mucho ruido y poco efecto.", "a": "Séneca, Sobre la ira"},
+{"t": "Pensá en otra época: gente que se casaba, criaba hijos, se enfermaba, discutía y festejaba. De toda esa vida ya no queda nada.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Que tus palabras y tus hechos digan lo mismo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El que es hábil para el cuerpo y torpe para el alma, se ocupa de lo menos importante.", "a": "Epicteto, Enquiridión"},
+{"t": "Si vivís según la naturaleza, nunca vas a ser pobre; si vivís según la opinión, nunca vas a ser rico.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Al comer, al vestirte, al hablar: hacé todo como quien está aprendiendo a vivir.", "a": "Epicteto, Disertaciones"},
+{"t": "No hay nada tan malo que no tenga algún consuelo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Somos malos viviendo entre malos; solo una cosa nos puede dar paz: tratarnos con indulgencia.", "a": "Séneca, Sobre la ira"},
+{"t": "Ningún lugar es destierro para quien lleva consigo lo que vale.", "a": "Séneca, Consolación a Helvia"},
+{"t": "No sigamos al rebaño: vayamos por donde hay que ir, no por donde va la mayoría.", "a": "Séneca, Sobre la vida feliz"},
+{"t": "Cuántos que fueron famosos ya están olvidados, y cuántos que los celebraban también desaparecieron.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Ante cada cosa que te guste, recordá qué es. Si querés una taza, decí \"quiero una taza\": si se rompe, no vas a sufrir.", "a": "Epicteto, Enquiridión"},
+{"t": "El bienestar se logra con pequeños pasos, pero no es algo pequeño.", "a": "Zenón de Citio, según Diógenes Laercio"},
+{"t": "No te enorgullezcas de lo que no es tuyo.", "a": "Epicteto, Enquiridión"},
+{"t": "Todo hábito se fortalece con las acciones que le corresponden: caminando se camina mejor, corriendo se corre mejor.", "a": "Epicteto, Disertaciones"},
+{"t": "Nadie está más ocupado que el que no hace nada importante.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Tomate cada día como si fuera el último, y el que venga recibilo como un regalo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cuando alguien te trate mal o hable mal de vos, recordá que lo hace porque cree que está bien.", "a": "Epicteto, Enquiridión"},
+{"t": "Tratá a quienes trabajan para vos como querrías que te trate quien está por encima tuyo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "¿Qué es estar educado? Aprender a querer las cosas tal como pasan.", "a": "Epicteto, Disertaciones"},
+{"t": "Lo que importa no es cuánto vivís sino cómo.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cada noche preguntate: ¿qué mal curé hoy? ¿a qué defecto me resistí? ¿en qué soy mejor?", "a": "Séneca, Sobre la ira"},
+{"t": "Lo que pasó y lo que va a venir no están en nuestras manos; el presente, sí.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Si podés corregirlo, corregilo; si no, acordate de que para eso te fue dada la paciencia.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "A los buenos no se los malcría: se los entrena.", "a": "Séneca, Sobre la providencia"},
+{"t": "El buen marinero se conoce en la tormenta, el soldado en la batalla.", "a": "Séneca, Sobre la providencia"},
+{"t": "Hacé lo que tengas que hacer ahora, con seriedad, sin fingir y sin distraerte.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Hay que aprender a vivir con poco y no preocuparse por lo que no se tiene.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "Si alguien se equivocó, mostrale el error con amabilidad. Si no podés, la culpa es tuya, o de nadie.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Solo vive de verdad el que se toma tiempo para pensar.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Cuando alguien te critique, fijate qué clase de persona es: vas a ver que no hace falta que te preocupes por lo que opina.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El que sigue a otro no encuentra nada, porque ni siquiera busca.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El sabio no se considera indigno de los bienes que da la suerte, pero tampoco se ata a ellos.", "a": "Séneca, Sobre la vida feliz"},
+{"t": "Cuando quieras alegrarte, pensá en las virtudes de los que viven con vos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Lo único que se cosecha de esta vida es un carácter sereno y acciones útiles para los demás.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nadie me parece más desgraciado que el que nunca tuvo un problema: nunca pudo probarse.", "a": "Séneca, Sobre la providencia"},
+{"t": "Mi tarea es atender lo mío: la elección. Lo demás, que lo decida quien corresponda.", "a": "Epicteto, Disertaciones"},
+{"t": "La felicidad es vivir de acuerdo con la propia naturaleza.", "a": "Séneca, Sobre la vida feliz"},
+{"t": "Las personas existen unas para otras: enseñales o soportalas.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Hay que alternar la soledad con la compañía: una nos hace extrañar a la gente; la otra, a nosotros mismos.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "De mi madre aprendí la generosidad y a vivir con sencillez, lejos del lujo.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Si alguien te desprecia, es asunto suyo. Lo tuyo es no hacer ni decir nada que merezca desprecio.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Primero decite qué querés ser; después hacé lo que tengas que hacer.", "a": "Epicteto, Disertaciones"},
+{"t": "Todo lo que pasa es tan habitual como la rosa en primavera y el fruto en verano.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El fuego prueba el oro; la adversidad, a las personas fuertes.", "a": "Séneca, Sobre la providencia"},
+{"t": "Que no te inquiete el futuro: si llega, lo vas a enfrentar con la misma razón que hoy usás para el presente.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Acordate de que lo que te gobierna está adentro, escondido: eso es la vida, eso es la persona.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Las cosas no tocan el alma: están afuera, quietas. La inquietud viene solo del juicio de adentro.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "El que está en todas partes no está en ninguna.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Que nos insulten es cosa de ellos; ofendernos, cosa nuestra.", "a": "Séneca, Sobre la firmeza del sabio"},
+{"t": "La virtud no tiene recompensa fuera de sí misma.", "a": "Séneca, Sobre la vida feliz"},
+{"t": "El dolor, si es insoportable, termina; si dura, se puede soportar.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nadie se enoja con un ciego porque no ve: ¿por qué enojarte con quien se equivoca?", "a": "Epicteto, Disertaciones"},
+{"t": "El destino guía al que lo acepta y arrastra al que se resiste.", "a": "Cleantes, Himno a Zeus"},
+{"t": "Fuimos hechos para colaborar, como los pies, las manos, los párpados o las dos hileras de dientes.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Que tus palabras sean pocas y claras, sin adornos.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "La amabilidad es invencible, si es sincera.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No importa lo que soportás, sino cómo lo soportás.", "a": "Séneca, Sobre la providencia"},
+{"t": "A nadie le pasa nada que no pueda soportar por naturaleza.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Cada día morimos un poco: cada día se nos quita una parte de la vida.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "El que se queja de que le falta tiempo es porque lo regala.", "a": "Séneca, Sobre la tranquilidad del ánimo"},
+{"t": "Todo lo que ves va a cambiar pronto y dejará de existir.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "No dependen de nosotros el cuerpo, los bienes, la reputación ni los cargos: todo lo que no es obra nuestra.", "a": "Epicteto, Enquiridión"},
+{"t": "El tiempo es un río de cosas que pasan, una corriente que arrastra.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Viví con los demás como si los dioses te vieran; hablá con los dioses como si los demás te oyeran.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Si querés ser amado, amá.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Despertá y volvé en vos: lo que te inquietaba eran sueños.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Pensá menos en lo que te falta y más en lo que tenés; y de eso, en cuánto lo buscarías si no lo tuvieras.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Hacé las cosas sin apuro y sin pereza; ni a los tumbos ni dormido.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Es una gran cosa saber cuándo hay que callarse.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "Cuando alguien te ofenda, preguntate: ¿es posible que no haya gente así en el mundo? No lo es. No pidas lo imposible.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Nadie puede ofender al sabio, porque nada que importe está en manos de otro.", "a": "Séneca, Sobre la firmeza del sabio"},
+{"t": "Repartís tu tiempo entre todos y no te guardás nada para vos.", "a": "Séneca, Sobre la brevedad de la vida"},
+{"t": "Es propio de las personas querer incluso a los que se equivocan.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Antes de castigar a un chico, esperá a que se te pase el enojo.", "a": "Séneca, Sobre la ira"},
+{"t": "Tenés un tiempo marcado. Si no lo usás para aclarar tu mente, se va a ir, y vos también.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Vivir se parece más a la lucha que a la danza: hay que estar firme y listo para lo imprevisto.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Si querés estar en paz, dejá de querer controlar lo que no depende de vos.", "a": "Epicteto, Enquiridión"},
+{"t": "Viajar no cura el alma: llevás con vos lo que te pesa. Tenés que cambiar de ánimo, no de lugar.", "a": "Séneca, Cartas a Lucilio"},
+{"t": "De mi padre aprendí la mansedumbre y la firmeza en lo que se decidió después de pensarlo bien.", "a": "Marco Aurelio, Meditaciones"},
+{"t": "Las cosas que dependen de nosotros son libres; las que no dependen, son débiles y ajenas.", "a": "Epicteto, Disertaciones"}];
 const doy=d=>Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
-function todayQuote(){const md=today().slice(5),c=D.quotes.filter(q=>q.md===md).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(c)return{...c,own:true};return{...QB[doy(new Date())%QB.length],own:false}}
+function todayQuote(){const md=today().slice(5),c=D.quotes.filter(q=>q.md===md).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(c)return{...c,own:true};return{...QB[(doy(new Date())-1)%QB.length],own:false}}
 function quoteCard(){const q=todayQuote();return`<div class="sec"><h2>Frase del día</h2>${q.own?`<button class="btn sm" data-act="editQuote" data-id="${q.id}">Editar</button>`:`<button class="btn sm" data-act="add" data-k="quotes">Cargar la del libro</button>`}</div><figure class="qt"><blockquote>${esc(q.t)}</blockquote><figcaption>${esc(q.a)}${q.own?'':' · traducción libre'}</figcaption></figure>`}
 function frameQuote(){const q=todayQuote(),t=q.t.length>150?q.t.slice(0,147)+'…':q.t;return`<i class="fq">${esc(t)} — ${esc(q.a)}</i>`}
 
@@ -750,7 +1104,7 @@ function armIdle(){clearTimeout(idleT);if(S.idle>0)idleT=setTimeout(showFrame,S.
 /* ---------- reloj, clima, wake lock ---------- */
 let lastMin=-1,lastRut='';
 function tick(){const n=new Date();$('#clock').textContent=`${pad(n.getHours())}:${pad(n.getMinutes())}`;
- $('#dname').textContent=cap(DN[n.getDay()]);$('#dfull').textContent=`${n.getDate()} de ${MN[n.getMonth()]} de ${n.getFullYear()}`;
+ $('#dname').textContent=cap(DN[n.getDay()]);$('#dfull').innerHTML=`${n.getDate()} de ${MN[n.getMonth()]}<span class="yr"> de ${n.getFullYear()}</span>`;
  if(n.getMinutes()!==lastMin){lastMin=n.getMinutes();const r=routineNow().act?.id||'';
   if(r!==lastRut){lastRut=r;if(r&&S.idle>0)showFrame()}
   if(unlockUntil&&Date.now()>unlockUntil){unlockUntil=0;if(view==='plata'&&!$('#modal').innerHTML)render()}
@@ -836,6 +1190,7 @@ function demoData(){const T=new Date(),d=n=>ymd(addD(T,n)),k0=wk(),b=blank();
   {id:'e6',t:'Plaza y picnic',d:d(6),h:'11:00',rep:'no',a:'familia',w:'ambos',imp:false,prep:[],pdone:{},ack:{}},
   {id:'e7',t:'Vacaciones en la costa',d:`${T.getFullYear()+1}-01-15`,h:'',rep:'no',a:'familia',w:'ambos',imp:true,prep:[],pdone:{},ack:{}},
   {id:'e8',t:'Inicio de clases',d:`${T.getFullYear()+1}-03-02`,h:'08:00',rep:'no',a:'chicos',w:'ambos',imp:true,prep:[],pdone:{},ack:{}},
+  {id:'gc-demo-'+d(4),t:'Acto de fin de año de Sofi',d:d(4),h:'10:00',rep:'no',a:'chicos',w:'ambos',imp:true,prep:['Llevar disfraz de estrella','Confirmar si va la abuela'],pdone:{},ack:{},src:'gcal'},
   {id:'e9',t:'Cumple de Sofi',d:`${T.getFullYear()}-05-20`,h:'',rep:'anual',a:'familia',w:'ambos',imp:true,prep:[],pdone:{},ack:{}}];
  b.tasks=[
   {id:'t1',t:'Pagar la luz',due:d(-2),a:'casa',w:'a2',imp:true,done:false,post:2,why:['No llegamos','Falta algo para hacerlo']},
